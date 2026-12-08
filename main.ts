@@ -9,7 +9,9 @@
 // dedup, <7 digest at 18:00), and real-world survival (Helius 100 req/s
 // backoff, 60s Birdeye cache, 3x retry then a loud DATA GAP page, $5/day
 // cost cap, kill-switch on a >15% SOL swing in 10 min). One loop, one
-// decision rule, no generic commentary.
+// decision rule, no generic commentary. The loop is built for both a
+// quiet Sunday (the digest absorbs the noise) and a violent one
+// (the kill-switch stops alerts instead of adding more).
 
 import * as fs from "node:fs";
 import * as path from "node:path";
